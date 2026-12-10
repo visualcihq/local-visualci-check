@@ -19,7 +19,7 @@ jobs:
       - id: cli
         uses: ./.github/actions/visualci-cli
         with:
-          ref: e3f11677e416044e243eb3f4120b9c3253a9ca16
+          ref: 8b7833c53509237b490dd04ba5496497e47eca4d
       # The built CLI, for trying `visualci fetch` and `visualci review` on a clone
       - if: github.event_name == 'push'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -27,7 +27,7 @@ jobs:
           name: cli-linux
           path: ${{ steps.cli.outputs.path }}
       - run: npm ci && npx playwright install --with-deps chromium && npx playwright test
-      - uses: DocSpring/visualci/clients/github-action@e3f11677e416044e243eb3f4120b9c3253a9ca16
+      - uses: DocSpring/visualci/clients/github-action@8b7833c53509237b490dd04ba5496497e47eca4d
         with:
           mode: local
           cli: ${{ steps.cli.outputs.path }}
@@ -44,9 +44,9 @@ jobs:
       - id: cli
         uses: ./.github/actions/visualci-cli
         with:
-          ref: e3f11677e416044e243eb3f4120b9c3253a9ca16
+          ref: 8b7833c53509237b490dd04ba5496497e47eca4d
       - run: npm ci && npx playwright install --with-deps chromium && npx playwright test
-      - uses: DocSpring/visualci/clients/github-action@e3f11677e416044e243eb3f4120b9c3253a9ca16
+      - uses: DocSpring/visualci/clients/github-action@8b7833c53509237b490dd04ba5496497e47eca4d
         with:
           mode: local
           name: pat

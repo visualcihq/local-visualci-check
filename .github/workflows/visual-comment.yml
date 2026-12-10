@@ -22,8 +22,8 @@ jobs:
       - id: cli
         uses: ./.github/actions/visualci-cli
         with:
-          ref: e3f11677e416044e243eb3f4120b9c3253a9ca16
-      - uses: DocSpring/visualci/clients/github-action@e3f11677e416044e243eb3f4120b9c3253a9ca16
+          ref: 8b7833c53509237b490dd04ba5496497e47eca4d
+      - uses: DocSpring/visualci/clients/github-action@8b7833c53509237b490dd04ba5496497e47eca4d
         with:
           mode: local
           cli: ${{ steps.cli.outputs.path }}
