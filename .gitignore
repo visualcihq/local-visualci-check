@@ -1,0 +1,5 @@
+node_modules/
+screenshots/
+.visualci/
+test-results/
+playwright-report/

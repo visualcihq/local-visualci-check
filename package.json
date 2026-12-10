@@ -1,0 +1,11 @@
+{
+  "name": "local-visualci-check",
+  "private": true,
+  "description": "A test bed for VisualCI's GitHub Action in local mode",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

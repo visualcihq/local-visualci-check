@@ -1,0 +1,28 @@
+name: visualci CLI from a commit
+description: Builds the visualci CLI from a DocSpring/visualci commit (cached by commit), for testing an unreleased CLI.
+inputs:
+  ref:
+    description: The DocSpring/visualci commit.
+    required: true
+outputs:
+  path:
+    description: The visualci binary.
+    value: ${{ steps.path.outputs.path }}
+runs:
+  using: composite
+  steps:
+    - id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/visualci-cli
+        key: visualci-cli-${{ runner.os }}-${{ inputs.ref }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        REF: ${{ inputs.ref }}
+      run: |
+        rustup toolchain install 1.99.1 --profile minimal
+        cargo +1.99.1 install --locked --git https://github.com/DocSpring/visualci --rev "$REF" visualci-cli --root ~/visualci-cli
+    - id: path
+      shell: bash
+      run: echo "path=$HOME/visualci-cli/bin/visualci" >> "$GITHUB_OUTPUT"

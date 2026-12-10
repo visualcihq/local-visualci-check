@@ -1,0 +1,5 @@
+local:
+  snapshots:
+    - new: screenshots/{path}
+      reference: references/{path}
+      complete: true
