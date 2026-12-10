@@ -15,14 +15,24 @@ runs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/visualci-cli
-        key: visualci-cli-${{ runner.os }}-${{ inputs.ref }}
+        key: visualci-cli-ui-${{ runner.os }}-${{ inputs.ref }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: "24"
     - if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
       env:
         REF: ${{ inputs.ref }}
       run: |
         rustup toolchain install 1.99.1 --profile minimal
-        cargo +1.99.1 install --locked --git https://github.com/DocSpring/visualci --rev "$REF" visualci-cli --root ~/visualci-cli
+        # As the release workflow builds it: the review and report screens first (pnpm build:local), then the CLI,
+        # which embeds them (VISUALCI_REQUIRE_UI fails the build without them)
+        git init -q ~/visualci-src && cd ~/visualci-src
+        git fetch -q --depth=1 https://github.com/DocSpring/visualci "$REF" && git checkout -q FETCH_HEAD
+        corepack enable
+        (cd frontend && pnpm install --frozen-lockfile && pnpm build:local)
+        VISUALCI_REQUIRE_UI=1 cargo +1.99.1 install --locked --path crates/visualci-cli --root ~/visualci-cli
     - id: path
       shell: bash
       run: echo "path=$HOME/visualci-cli/bin/visualci" >> "$GITHUB_OUTPUT"
