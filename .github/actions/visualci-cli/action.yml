@@ -31,6 +31,8 @@ runs:
         git init -q ~/visualci-src && cd ~/visualci-src
         git fetch -q --depth=1 https://github.com/DocSpring/visualci "$REF" && git checkout -q FETCH_HEAD
         corepack enable
+        # The docs' version placeholder: this commit's own, as no release lookup is needed for the CLI's screens
+        export VISUALCI_CLI_VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
         (cd frontend && pnpm install --frozen-lockfile && pnpm build:local)
         VISUALCI_REQUIRE_UI=1 cargo +1.99.1 install --locked --path crates/visualci-cli --root ~/visualci-cli
     - id: path
