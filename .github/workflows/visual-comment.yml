@@ -1,5 +1,4 @@
-# A fork's pull request: its Visual run had a read-only token, so it only uploaded its results. This workflow runs in
-# this repository with write access, fetches them (checked against this repository's visualci.yml) and comments.
+# Copied from https://visualci.com/docs/local/github-actions/#pull-requests-from-forks
 name: Visual comment
 on:
   workflow_run:
@@ -16,14 +15,9 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - id: cli
-        uses: ./.github/actions/visualci-cli
-        with:
-          ref: 8b7833c53509237b490dd04ba5496497e47eca4d
-      - uses: DocSpring/visualci/clients/github-action@8b7833c53509237b490dd04ba5496497e47eca4d
+      - uses: DocSpring/visualci-action@v1
         with:
           mode: local
-          cli: ${{ steps.cli.outputs.path }}

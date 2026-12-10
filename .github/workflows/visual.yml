@@ -1,4 +1,4 @@
-# Screenshots compared with references/ by VisualCI's Action in local mode, on its unreleased branch.
+# Copied from https://visualci.com/docs/local/github-actions/, with the released action
 name: Visual
 on:
   pull_request:
@@ -10,45 +10,13 @@ jobs:
   visual:
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
-      pull-requests: write
+      contents: write # the comment's images, on the visualci-images branch
+      pull-requests: write # the comment
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@v7
         with:
-          persist-credentials: false
-      - id: cli
-        uses: ./.github/actions/visualci-cli
-        with:
-          ref: 8b7833c53509237b490dd04ba5496497e47eca4d
-      # The built CLI, for trying `visualci fetch` and `visualci review` on a clone
-      - if: github.event_name == 'push'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: cli-linux
-          path: ${{ steps.cli.outputs.path }}
+          persist-credentials: false # the tests run with a token that can push
       - run: npm ci && npx playwright install --with-deps chromium && npx playwright test
-      - uses: DocSpring/visualci/clients/github-action@8b7833c53509237b490dd04ba5496497e47eca4d
+      - uses: DocSpring/visualci-action@v1
         with:
           mode: local
-          cli: ${{ steps.cli.outputs.path }}
-
-  # The same with a fine-grained personal access token (VISUALCI_PAT) in place of GITHUB_TOKEN: its own comment, found
-  # by its user
-  pat:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-      - id: cli
-        uses: ./.github/actions/visualci-cli
-        with:
-          ref: 8b7833c53509237b490dd04ba5496497e47eca4d
-      - run: npm ci && npx playwright install --with-deps chromium && npx playwright test
-      - uses: DocSpring/visualci/clients/github-action@8b7833c53509237b490dd04ba5496497e47eca4d
-        with:
-          mode: local
-          name: pat
-          cli: ${{ steps.cli.outputs.path }}
-          github-token: ${{ secrets.VISUALCI_PAT }}
